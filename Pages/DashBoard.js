@@ -26,6 +26,9 @@ class dashboardpage {
             'Electricity Consumption',
             { exact: true })
 
+        this.ModalAndOverlays=page.getByText('Modal & Overlays',{exact:true})
+        this.Dialog=page.getByText('Dialog', {exact:true})
+
     }
 
     async openDashboard() {
@@ -51,6 +54,12 @@ class dashboardpage {
     }
     async toggleDevice(deviceCard) {
         await deviceCard.click()
+    }
+    async ModalAndOverlaysMainMenu(){
+        await this.ModalAndOverlays.click()
+    }
+    async DialogMenu(){
+        await this.Dialog.click()
     }
 }
 
