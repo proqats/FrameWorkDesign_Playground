@@ -36,6 +36,11 @@ export default defineConfig({
 
   /* Configure projects for major browsers */
   projects: [
+      // Authentication setup
+    {
+        name: 'setup',
+        testMatch: '**/auth.setup.js'
+    },
     {
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },

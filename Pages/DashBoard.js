@@ -29,6 +29,10 @@ class dashboardpage {
         this.ModalAndOverlays=page.getByText('Modal & Overlays',{exact:true})
         this.Dialog=page.getByText('Dialog', {exact:true})
 
+        this.authTab=page.getByText('Auth', {exact:true})
+        this.authLogin=page.getByText('Login',{exact:true})
+        this.authRegistration=page.getByText('Register',{exact:true})
+
     }
 
     async openDashboard() {
@@ -60,6 +64,15 @@ class dashboardpage {
     }
     async DialogMenu(){
         await this.Dialog.click()
+    }
+    async authTabClick(){
+        await this.authTab.click()
+    }
+    async authLogintabClick(){
+        await this.authLogin.click()
+    }
+    async authRegistrationClick(){
+        await this.authRegistration.click()
     }
 }
 
