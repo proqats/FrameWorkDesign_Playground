@@ -33,6 +33,9 @@ class dashboardpage {
         this.authLogin=page.getByText('Login',{exact:true})
         this.authRegistration=page.getByText('Register',{exact:true})
 
+        this.TableAndDataTab=page.getByText('Tables & Data')
+        this.SmartTable=page.getByText('Smart Table')
+
     }
 
     async openDashboard() {
@@ -73,6 +76,12 @@ class dashboardpage {
     }
     async authRegistrationClick(){
         await this.authRegistration.click()
+    }
+    async TableAndDataTabClick(){
+        await this.TableAndDataTab.click()
+    }
+    async SmartTableSubtabClick(){
+        await this.SmartTable.click()
     }
 }
 

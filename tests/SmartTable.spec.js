@@ -1,0 +1,15 @@
+const { test, expect } = require('../fixtures/TableInsertData.fixture')
+const { dashboardpage } = require('../Pages/DashBoard')
+
+test('smart table insert table row', async ({page,table,tableData}) => {
+    const dashboard = new dashboardpage(page)
+    await dashboard.openDashboard()
+    await dashboard.TableAndDataTabClick()
+    await dashboard.SmartTableSubtabClick()
+
+    await table.addTableInfo()
+    await table.InserNewRow()
+    await table.InserNewRowDetails(tableData)
+    await table.createRow()
+
+})
