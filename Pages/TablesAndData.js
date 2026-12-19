@@ -11,7 +11,7 @@ class tableHandling {
         this.TableFilterRowAddButton = this.TableFilterRow.locator('.nb-plus')//Not working
         // new row creation
         this.InsertRow = page.locator('tr[ng2-st-thead-form-row]')
-        this.InsertCreate = page.locator('.nb-checkmark')
+        this.InsertCreate = this.InsertRow.locator('.nb-checkmark')
         this.InsertCancel = page.locator('.nb-close')
 
         this.InsertID = this.InsertRow.getByPlaceholder('ID')
@@ -48,4 +48,45 @@ class tableHandling {
         await this.InsertCancel.click()
     }
 }
-module.exports = { tableHandling };
+class EditTableRow {
+    constructor(page) {
+        this.page = page
+        this.smartTable = page.locator('ngx-smart-table table')
+        this.TableRows = this.smartTable.locator('tr')
+        this.EditIcon = page.locator('.nb-edit')
+        this.CheckMark = page.locator('.nb-checkmark')
+        //this.TableAgeCell= this.TableRows.locator('td').within(page.getByPlaceholder('Age'))
+
+    }
+    //Find row using the First and last name
+    GetUserRow(user) { //(user)
+        return this.TableRows
+            .filter({ hasText: user.FName })
+            .filter({ hasText: user.LName })
+    }
+    //Read the entire row from that GetUserRow
+    async ReadUserRow(user) { //(user)
+        const userRow = await this.GetUserRow(user) //(user.FirstName,user.LstName)
+        const userCells = userRow.locator('td')
+        const userCellData = await userCells.allTextContents()
+        console.log(userCellData)
+        return userCellData;
+    }
+    //Edit only Age 
+    async editUserAge(user) {//(user)
+        const userRow = this.GetUserRow(user) //(user.FirstName,user.LstName))
+        await expect(userRow).toHaveCount(1);
+
+        await userRow.locator('.nb-edit').click()
+        const editedRow = this.TableRows.filter({
+        has: this.page.locator('input-editor')
+    });
+        //await this.TableAgeCell.fill(String(newAge))//(user.age)
+        const AgeInputField = editedRow.getByPlaceholder('Age')
+        //await expect(AgeInputField).toBeVisible();
+
+        await AgeInputField.fill(user.newAge)
+        await editedRow.locator('.nb-checkmark').click()
+    }
+}
+module.exports = { tableHandling, EditTableRow };
